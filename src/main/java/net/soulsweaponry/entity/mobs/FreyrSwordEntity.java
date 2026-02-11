@@ -163,20 +163,11 @@ public class FreyrSwordEntity extends TameableEntity implements GeoEntity {
     @Override
     public LivingEntity getOwner() {
         try {
-            UUID uUID = this.getOwnerUuid();
-            LivingEntity owner = uUID == null ? null : this.getWorld().getPlayerByUuid(uUID);
-            if (owner instanceof PlayerEntity player) {
-                UUID swordUuid = FreyrSwordSummonData.getSummonUuid(player);
-                if (swordUuid != null && swordUuid.equals(this.getUuid())) {
-                    return owner;
-                } else {
-                    return null;
-                }
-            }
-        } catch (IllegalArgumentException var2) {
+            UUID uuid = this.getOwnerUuid();
+            return uuid == null ? null : this.getWorld().getPlayerByUuid(uuid);
+        } catch (IllegalArgumentException e) {
             return null;
         }
-        return null;
     }
 
     @Override
@@ -265,7 +256,7 @@ public class FreyrSwordEntity extends TameableEntity implements GeoEntity {
      * despawn after 3 seconds.
      */
     public int getNoOwnerAge() {
-        return 60; //1200
+        return Integer.MAX_VALUE; //1200
     }
 
     public static DefaultAttributeContainer.Builder createEntityAttributes() {
